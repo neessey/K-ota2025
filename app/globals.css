@@ -1,26 +1,56 @@
 @import "tailwindcss";
-
+/* Couleurs custom */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --je-red: #E5383B;
+  --je-yellow: #FFD60A;
+  --je-dark: #1A1A1A;
+  --je-light: #F5F5F5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Classes custom */
+.text-jeRed { color: var(--je-red); }
+.bg-jeRed { background-color: var(--je-red); }
+.border-jeRed { border-color: var(--je-red); }
+
+.bg-jeYellow { background-color: var(--je-yellow); }
+.border-jeYellow { border-color: var(--je-yellow); }
+
+.text-jeDark { color: var(--je-dark); }
+.text-jeLight { color: var(--je-light); }
+
+.bg-custom-gradient {
+ background: linear-gradient(
+  140deg,
+  #1a1d2e 0%,     /* bleu-noir profond */
+  #232e55 35%,    /* couleur dominante provenant de la vidéo */
+  #6a78b8 70%,    /* bleu-violet adouci */
+  #a8b3f0 100%    /* lueur bleu très claire */
+  );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Cards */
+.card {
+  @apply bg-white/70 p-4 rounded-lg;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Sakura background (decor) */
+/* Sakura background (decor) */
+.sakura {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+   filter: brightness(0.15);
+  z-index: -1; /* pour être vraiment derrière */
+}
+
+.sakura video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Empêche le scroll horizontal */
+html, body {
+  overflow-x: hidden;
 }
